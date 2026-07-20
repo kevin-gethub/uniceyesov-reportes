@@ -71,7 +71,7 @@ create policy reports_insert on reports for insert to authenticated with check (
   created_by = auth.uid()
   and (
     report_type in ('uniforme', 'bioseguridad', 'carrito_rojo', 'caso_clinico')
-    or (report_type = 'especialidad' and fn_is_coordinador_de(especialidad_id))
+    or (report_type = 'especialidad' and (fn_current_role() = 'administracion' or fn_is_coordinador_de(especialidad_id)))
   )
 );
 
