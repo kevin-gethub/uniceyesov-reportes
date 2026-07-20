@@ -1,0 +1,12 @@
+{
+  "name": "@uniceyesov/report-logic",
+  "version": "0.0.1",
+  "private": true,
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.47.10",
+    "@uniceyesov/shared-types": "workspace:*",
+    "zod": "^3.24.1"
+  }
+}
