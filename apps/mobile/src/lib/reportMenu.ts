@@ -14,19 +14,19 @@ export interface ReportMenuItem {
 
 export const REPORT_MENU: ReportMenuItem[] = [
   { key: 'uniforme', icon: 'tshirt-crew', label: 'Reportar uniforme', route: '/reportes/uniforme/nuevo' },
-  { key: 'bioseguridad', icon: 'shield-alert', label: 'Reportar bioseguridad', route: '/reportes/proximamente' },
+  { key: 'bioseguridad', icon: 'shield-alert', label: 'Reportar bioseguridad', route: '/reportes/bioseguridad/nuevo' },
   {
     key: 'especialidad',
     icon: 'school',
     label: 'Reporte de especialidad',
-    route: '/reportes/proximamente',
+    route: '/reportes/especialidad/nuevo',
     visibleTo: ['catedratico', 'administracion'],
   },
   {
     key: 'carrito_rojo',
     icon: 'medical-bag',
     label: 'Carrito rojo',
-    route: '/reportes/proximamente',
+    route: '/reportes/carrito-rojo/nuevo',
     visibleTo: ['catedratico', 'administracion'],
   },
   { key: 'caso_clinico', icon: 'clipboard-text', label: 'Caso clínico', route: '/reportes/proximamente' },

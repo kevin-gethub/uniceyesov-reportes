@@ -12,7 +12,7 @@ create table reports (
   status text not null default 'abierto' check (status in
     ('abierto', 'en_revision', 'cerrado', 'cancelado')),
   source text not null default 'app' check (source in ('app', 'whatsapp')),
-  period_month date generated always as (date_trunc('month', created_at)::date) stored,
+  period_month date,
   metadata jsonb not null default '{}'::jsonb,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
@@ -36,6 +36,23 @@ create trigger trg_reports_touch_updated_at
   before update on reports
   for each row
   execute function fn_touch_updated_at();
+
+-- period_month no puede ser una columna "generated" porque date_trunc(text, timestamptz)
+-- depende del timezone de la sesion (no es immutable); se calcula por trigger en su lugar.
+create or replace function fn_set_period_month()
+returns trigger
+language plpgsql
+as $$
+begin
+  new.period_month := date_trunc('month', new.created_at)::date;
+  return new;
+end;
+$$;
+
+create trigger trg_reports_set_period_month
+  before insert or update of created_at on reports
+  for each row
+  execute function fn_set_period_month();
 
 -- Catalogo de "motivos" (chips de boton) por tipo de reporte / especialidad,
 -- editable por administracion sin tocar codigo (patron de UI de minimo toque)
